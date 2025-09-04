@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Amazing Team</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 600;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        nav a:hover {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Pages */
+        .page {
+            display: none;
+            padding-top: 100px;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Landing Page */
+        .hero {
+            text-align: center;
+            padding: 4rem 0;
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .team-card {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: bold;
+        }
+
+        .team-card h3 {
+            color: #333;
+            margin-bottom: 0.5rem;
+            font-size: 1.5rem;
+        }
+
+        .team-card p {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Biography Pages */
+        .bio-container {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 3rem;
+            margin: 2rem auto;
+            max-width: 800px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            animation: fadeInUp 0.8s ease-out;
+        }
+
+        .bio-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .bio-avatar {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            margin: 0 auto 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .bio-content h2 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 2.5rem;
+        }
+
+        .bio-content h3 {
+            color: #667eea;
+            margin: 2rem 0 1rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .bio-content p {
+            margin-bottom: 1.5rem;
+            text-align: justify;
+            line-height: 1.8;
+        }
+
+        .skills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 1rem;
+        }
+
+        .skill-tag {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .contact-info {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-top: 2rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .bio-container {
+                margin: 1rem;
+                padding: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <ul>
+            <li><a href="#" onclick="showPage('home')">Home</a></li>
+            <li><a href="#" onclick="showPage('geetam')">Geetam Dupare</a></li>
+            <li><a href="#" onclick="showPage('gayatri')">Gayatri Tumram</a></li>
+            <li><a href="#" onclick="showPage('mike')">Mukul Shedge</a></li>
+        </ul>
+    </nav>
+
+    <!-- Home/Landing Page -->
+    <div id="home" class="page active">
+        <div class="container">
+            <section class="hero">
+                <h1>Welcome to CyberKnight: Meet Our Professional Team</h1>
+                <p>Three passionate individuals united by innovation and creativity</p>
+                
+                <div class="team-grid">
+                    <div class="team-card" onclick="showPage('geetam')">
+                        <div class="avatar">GD</div>
+                        <h3>Geetam Dupare</h3>
+                        <p>Software Developer</p>
+                        <button class="btn">View Profile</button>
+                    </div>
+                    
+                    <div class="team-card" onclick="showPage('gayatri')">
+                        <div class="avatar">GT</div>
+                        <h3>Gayatri Tumram</h3>
+                        <p>Software Developer</p>
+                        <button class="btn">View Profile</button>
+                    </div>
+                    
+                    <div class="team-card" onclick="showPage('mike')">
+                        <div class="avatar">MS</div>
+                        <h3>Mukul Shedge</h3>
+                        <p>Software Developer</p>
+                        <button class="btn">View Profile</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- geetam Johnson Bio Page -->
+    <div id="geetam" class="page">
+        <div class="container">
+            <div class="bio-container">
+                <div class="bio-header">
+                    <div class="bio-avatar">GD</div>
+                </div>
+                <div class="bio-content">
+                    <h2>Geetam Dupare</h2>
+                    <p><strong>Aspiring Software Developer | Java & Spring Boot Enthusiast</strong></p>
+                    
+                    <h3>About Me</h3>
+                    <p>
+I am an aspiring software developer with a strong foundation in Java, Spring Boot, and RESTful APIs. 
+Passionate about backend development, cloud integration, and building scalable, secure applications. 
+I enjoy solving real-world problems, learning new technologies, and contributing to collaborative projects.
+</p>
+
+                    <h3>Skills & Expertise</h3>
+                    <div class="skills">
+                         <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Hibernate</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">REST APIs</span>
+                        <span class="skill-tag">AWS S3</span>
+                        <span class="skill-tag">Docker</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                    </div>
+
+                    <h3>Experience</h3>
+                    <p><strong>Software Developer Intern | PJ SoftTech Pvt. Ltd.</strong> (Jan 2025 – Jul 2025)<br>
+                            - Built scalable REST APIs with Spring Boot & Hibernate.<br>
+                            - Implemented secure JWT authentication & role-based access control.<br>
+                            - Integrated AWS S3 for document storage.<br>
+                        </p>
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>Email:</strong> geetamdupare2002@gmail.com</p>
+                        <p><strong>LinkedIn:</strong>geetam-dupare-89b2471b8</p>
+                        <p><strong>GitHub:</strong> @Geetam09</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- gayatri Chen Bio Page -->
+    <div id="gayatri" class="page">
+        <div class="container">
+            <div class="bio-container">
+                <div class="bio-header">
+                    <div class="bio-avatar">GT</div>
+                </div>
+                <div class="bio-content">
+                    <h2>Gayatri Tumram</h2>
+                    <p><strong>Software Developer</strong></p>
+                    
+                    <h3>About Me</h3>
+                     <p>I am a software developer with a strong MCA background, skilled in designing and implementing 
+    creative backend solutions using Java, Spring Boot, and Hibernate. I’m passionate about problem-solving, 
+    coding, and collaborating with teams to deliver impactful projects. I enjoy continuous learning and staying 
+    updated with the latest technologies.</p>
+
+                    <h3>Skills & Expertise</h3>
+                    <div class="skills">
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Java</span>
+                        <span class="skill-tag">Python</span>
+                        <span class="skill-tag">Spring Boot</span>
+                        <span class="skill-tag">Hibernate</span>
+                        <span class="skill-tag">Spring Security</span>
+                        <span class="skill-tag">MySQL</span>
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">PHP</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">Android Studio</span>
+                    </div>
+
+                    <h3>Experience</h3>
+                    <p>
+    <strong>Software Developer | PJ SoftTech Pvt. Ltd., Pune</strong> (Jan 2025 – july 2025)<br>
+    - Contributing to backend development using Java, Spring Boot, Hibernate, and MySQL.<br>
+    - Implementing scalable and secure systems with Spring Security & JWT.<br>
+    - Collaborating with cross-functional teams to deliver high-quality project milestones.<br>
+  </p>
+
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>Email:</strong> tumramgayatri27@gmail.com</p>
+                        <p><strong>Portfolio:</strong> gayatri-tumram</p>
+                        <p><strong>Dribbble:</strong> @Gayatritumram</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mike Rodriguez Bio Page -->
+    <div id="mike" class="page">
+        <div class="container">
+            <div class="bio-container">
+                <div class="bio-header">
+                    <div class="bio-avatar">MS</div>
+                </div>
+                <div class="bio-content">
+                    <h2>Mukul Shedge</h2>
+                    <p><strong>Front-End Developer | React & Tailwind Enthusiast</strong></p>
+                    
+                    <h3>About Me</h3>
+                    <p> I am a passionate front-end developer with strong skills in creating modern, responsive, 
+    and user-friendly web applications. My expertise lies in React and Tailwind CSS, and I enjoy 
+    bringing designs to life with clean and efficient code. Although I don’t have industry experience yet, 
+    I have built multiple college projects that demonstrate my ability to develop real-world applications.</p>
+
+                    <h3>Skills & Expertise</h3>
+                    <div class="skills">
+                        <span class="skill-tag">HTML</span>
+                        <span class="skill-tag">CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">React</span>
+                        <span class="skill-tag">Tailwind CSS</span>
+                        <span class="skill-tag">Bootstrap</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                    </div>
+
+
+                    <h3>Recent Projects</h3>
+                    <p><strong>College Event Website</strong><br>
+    Developed a responsive website for managing college events using React and Tailwind CSS. 
+    Implemented event registration forms and an admin dashboard.
+  </p>
+  <p><strong>Portfolio Website</strong><br>
+    Built a personal portfolio site showcasing projects and skills, fully styled with Tailwind CSS 
+    for responsiveness and modern UI.
+  </p>
+
+                    <div class="contact-info">
+                        <h3>Contact Information</h3>
+                        <p><strong>Email:</strong> mukulshedge07@email.com</p>
+                        <p><strong>LinkedIn:</strong> /in/mukulshedge</p>
+                        <p><strong>Kaggle:</strong> @mukulshedge</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPage(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // Add smooth scrolling to navigation clicks
+        document.querySelectorAll('nav a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
